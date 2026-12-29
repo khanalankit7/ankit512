@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#080808">
+  <title>Lost in the Code | Ankit Khanal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080808;
+      --panel: rgba(17, 17, 17, .82);
+      --text: #f4f4f1;
+      --muted: #858585;
+      --line: rgba(255,255,255,.11);
+      --accent: #c8ff62;
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      min-height: 100vh; margin: 0; color: var(--text); font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(160,190,90,.09), transparent 36%),
+        radial-gradient(ellipse at 10% 90%, rgba(65,110,120,.08), transparent 30%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .23;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { position: relative; width: min(1120px, calc(100% - 44px)); margin: auto; min-height: 100vh; display: flex; flex-direction: column; }
+    header { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.06em; font-size: 21px; }
+    .brand-mark { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: 13px; letter-spacing: -.07em; }
+    .brand-mark span { color: var(--accent); }
+    .header-note, .eyebrow, .meta, .game-label, .game-hint, .footer { font-family: var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .header-note { font-size: 10px; color: var(--muted); }
+    main { flex: 1; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(38px, 7vw, 100px); padding: 64px 0 76px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font-size: 10px; margin: 0 0 22px; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--accent); }
+    .lost-visual { width: 210px; height: 150px; position: relative; margin: 2px 0 25px; display: grid; place-items: center; }
+    .lost-visual::before, .lost-visual::after { content: ""; position: absolute; border: 1px solid rgba(200,255,98,.22); border-radius: 50%; transform: rotate(-22deg); }
+    .lost-visual::before { width: 178px; height: 78px; }
+    .lost-visual::after { width: 130px; height: 130px; border-color: rgba(255,255,255,.09); }
+    .orbit { position: absolute; border: 1px solid rgba(200,255,98,.35); border-radius: 50%; }
+    .orbit-a { width: 205px; height: 90px; transform: rotate(34deg); }
+    .orbit-b { width: 160px; height: 112px; transform: rotate(-52deg); }
+    .signal { z-index: 1; width: 66px; height: 66px; display: grid; place-items: center; border-radius: 50%; color: #10110b; background: var(--accent); font-size: 39px; font-weight: 800; box-shadow: 0 0 45px rgba(200,255,98,.22); }
+    .coordinate { position: absolute; z-index: 2; bottom: -2px; right: -14px; color: #777; font: 9px var(--mono); letter-spacing: .1em; }
+    .headline { margin: 0 0 12px; font-size: clamp(28px, 4vw, 43px); line-height: 1.12; letter-spacing: -.065em; font-weight: 800; max-width: 440px; }
+    .description { max-width: 390px; color: #999; font-size: 14px; line-height: 1.8; margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { min-height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; font-size: 11px; font-weight: 700; transition: .2s ease; }
+    .button.primary { color: #10110b; background: var(--accent); border-color: var(--accent); }
+    .button:hover { transform: translateY(-2px); }
+    .button.secondary:hover { border-color: rgba(200,255,98,.6); }
+    .game-card { position: relative; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)), var(--panel); box-shadow: 0 25px 90px rgba(0,0,0,.35); }
+    .game-card::before { content: ""; position: absolute; width: 130px; height: 130px; right: -1px; top: -1px; border-top: 1px solid rgba(200,255,98,.55); border-right: 1px solid rgba(200,255,98,.55); border-radius: 0 8px 0 0; pointer-events: none; }
+    .game-top { display: flex; justify-content: space-between; align-items: center; margin: 0 0 15px; }
+    .game-label { font-size: 10px; color: #b8b8b8; }
+    .game-label b { color: var(--accent); font-weight: 500; }
+    .score-box { font: 11px var(--mono); color: var(--muted); }
+    .score-box strong { color: var(--text); font-weight: 500; margin-left: 7px; }
+    canvas { width: 100%; aspect-ratio: 1.58; display: block; border: 1px solid rgba(255,255,255,.08); border-radius: 4px; background: #0b0d0a; touch-action: none; }
+    .game-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 15px; }
+    .game-hint { color: #777; font-size: 9px; line-height: 1.7; letter-spacing: .08em; }
+    .game-hint span { color: var(--accent); }
+    .game-buttons { display: flex; gap: 7px; }
+    .small-button { cursor: pointer; border: 1px solid var(--line); background: transparent; color: #ddd; border-radius: 3px; min-width: 38px; height: 34px; font: 12px var(--mono); }
+    .small-button:hover { border-color: var(--accent); color: var(--accent); }
+    .touch-controls { display: none; gap: 8px; margin-top: 10px; }
+    .touch-controls button { flex: 1; height: 40px; border: 1px solid var(--line); border-radius: 4px; background: #151713; color: var(--text); font: 12px var(--mono); }
+    footer { min-height: 62px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: #666; }
+    .footer { font-size: 9px; letter-spacing: .1em; }
+    .footer a { color: #aaa; }
+    .footer a:hover { color: var(--accent); }
+
+    @media (max-width: 760px) {
+      .page { width: min(560px, calc(100% - 32px)); }
+      header { height: 66px; }
+      .header-note { font-size: 8px; letter-spacing: .07em; }
+      .brand { font-size: 17px; gap: 9px; }
+      .brand-mark { width: 33px; height: 33px; }
+      main { grid-template-columns: 1fr; gap: 30px; padding: 38px 0 34px; }
+      .lost-visual { width: 174px; height: 126px; margin: 0 0 22px; transform: scale(.9); transform-origin: left center; }
+      .lost-visual::before { width: 150px; height: 66px; }
+      .orbit-a { width: 174px; height: 76px; }
+      .orbit-b { width: 135px; height: 95px; }
+      .signal { width: 57px; height: 57px; font-size: 33px; }
+      .coordinate { right: -5px; font-size: 8px; }
+      .eyebrow { font-size: 9px; margin-bottom: 17px; }
+      .headline { font-size: clamp(30px, 9vw, 42px); max-width: 360px; }
+      .description { font-size: 13px; line-height: 1.75; }
+      .actions { margin-top: 22px; display: grid; grid-template-columns: 1fr; gap: 9px; }
+      .button { width: 100%; min-height: 48px; justify-content: space-between; padding: 0 15px; }
+      .game-card { padding: 12px; border-radius: 6px; }
+      .game-top { margin-bottom: 11px; }
+      canvas { aspect-ratio: 1.35; }
+      .game-bottom { align-items: flex-start; }
+      .game-hint { font-size: 8px; }
+      .small-button { min-width: 40px; height: 38px; }
+      .touch-controls { display: flex; gap: 8px; margin-top: 12px; }
+      .touch-controls button { min-height: 44px; }
+      footer { gap: 10px; flex-wrap: wrap; padding: 15px 0; }
+      .footer { font-size: 8px; }
+    }
+    @media (max-width: 360px) {
+      .header-note { display: none; }
+      .game-hint { letter-spacing: .04em; }
+      .game-bottom { gap: 6px; }
+      .game-buttons { gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="/" aria-label="Ankit Khanal home">
+        <span class="brand-mark">AK<span>.</span></span>
+        <span>ANKIT KHANAL</span>
+      </a>
+      <span class="header-note">WEB DEVELOPER / NEPAL</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="error-title">
+        <p class="eyebrow">YOU HAVE ENTERED THE UNKNOWN</p>
+        <div class="lost-visual" aria-label="Lost connection illustration"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="signal">?</span><span class="coordinate">LOCATION: UNKNOWN</span></div>
+        <h1 class="headline" id="error-title">Oops. You're off the map.</h1>
+        <p class="description">This corner of the internet doesn't seem to exist. While we figure out where you meant to go, see if you can dodge a few bugs.</p>
+        <div class="actions">
+          <a class="button primary" href="/">BACK TO HOME <span aria-hidden="true">↗</span></a>
+          <button class="button secondary" id="playButton" type="button">PLAY BUG DODGER <span aria-hidden="true">↓</span></button>
+        </div>
+      </section>
+
+      <section class="game-card" id="mini-game" aria-label="Mini game: dodge the bugs">
+        <div class="game-top">
+          <span class="game-label"><b>SIDE QUEST</b> / BUG DODGER</span>
+          <span class="score-box">SCORE <strong id="score">000</strong></span>
+        </div>
+        <canvas id="game" width="640" height="405" aria-label="Dodge the falling bugs. Use left and right arrow keys or A and D."></canvas>
+        <div class="game-bottom">
+          <span class="game-hint">MOVE: <span>← →</span> OR <span>A / D</span><br>DODGE THE BUGS. KEEP MOVING.</span>
+          <div class="game-buttons">
+            <button class="small-button" id="pauseButton" type="button" aria-label="Pause game">Ⅱ</button>
+            <button class="small-button" id="restartButton" type="button" aria-label="Restart game">↻</button>
+          </div>
+        </div>
+        <div class="touch-controls" aria-label="Touch controls">
+          <button type="button" id="leftButton">← LEFT</button>
+          <button type="button" id="rightButton">RIGHT →</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer">© <span id="year"></span> ANKIT KHANAL</span>
+      <span class="footer">BUILT WITH <a href="/">CURIOSITY</a> & CODE</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("game");
+      const ctx = canvas.getContext("2d");
+      const scoreEl = document.getElementById("score");
+      const pauseButton = document.getElementById("pauseButton");
+      const player = { x: 320, y: 350, w: 34, h: 28, speed: 6 };
+      const keys = { left: false, right: false };
+      let bugs = [], particles = [], score = 0, frame = 0;
+      let running = true, gameOver = false, animationId;
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      function reset() {
+        bugs = []; particles = []; score = 0; frame = 0;
+        player.x = canvas.width / 2; running = true; gameOver = false;
+        scoreEl.textContent = "000"; pauseButton.textContent = "Ⅱ";
+        cancelAnimationFrame(animationId); loop();
+      }
+      function drawGrid() {
+        ctx.strokeStyle = "rgba(255,255,255,.045)"; ctx.lineWidth = 1;
+        for (let x = 0; x < canvas.width; x += 40) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+        }
+        for (let y = 0; y < canvas.height; y += 40) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+        }
+      }
+      function drawPlayer() {
+        const x = player.x, y = player.y;
+        ctx.save();
+        ctx.shadowColor = "#c8ff62"; ctx.shadowBlur = 18;
+        ctx.fillStyle = "#c8ff62";
+        ctx.beginPath(); ctx.moveTo(x, y - 17); ctx.lineTo(x + 17, y + 13);
+        ctx.lineTo(x + 7, y + 9); ctx.lineTo(x, y + 14);
+        ctx.lineTo(x - 7, y + 9); ctx.lineTo(x - 17, y + 13); ctx.closePath(); ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = "#10130b"; ctx.fillRect(x - 3, y - 1, 6, 5);
+      }
+      function spawnBug() {
+        const size = 12 + Math.random() * 9;
+        bugs.push({ x: 20 + Math.random() * (canvas.width - 40), y: -20, size, speed: 2.1 + Math.random() * 1.5 + score / 180 });
+      }
+      function drawBug(b) {
+        ctx.save(); ctx.translate(b.x, b.y); ctx.strokeStyle = "#ff6b65"; ctx.fillStyle = "rgba(255,107,101,.15)";
+        ctx.lineWidth = 2; ctx.shadowColor = "#ff6b65"; ctx.shadowBlur = 9;
+        ctx.beginPath(); ctx.arc(0, 0, b.size * .55, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-b.size, -b.size); ctx.lineTo(b.size, b.size); ctx.moveTo(b.size, -b.size); ctx.lineTo(-b.size, b.size); ctx.stroke();
+        ctx.restore();
+      }
+      function endGame() {
+        gameOver = true; running = false;
+        for (let i = 0; i < 18; i++) particles.push({ x: player.x, y: player.y, vx: (Math.random() - .5) * 6, vy: (Math.random() - .5) * 6, life: 28 });
+      }
+      function overlay(title, subtitle) {
+        ctx.fillStyle = "rgba(5,7,5,.72)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#c8ff62"; ctx.font = "500 27px 'DM Mono', monospace"; ctx.fillText(title, canvas.width / 2, 185);
+        ctx.fillStyle = "#b0b0a8"; ctx.font = "14px 'DM Mono', monospace"; ctx.fillText(subtitle, canvas.width / 2, 220);
+      }
+      function loop() {
+        animationId = requestAnimationFrame(loop);
+        if (!running) {
+          if (gameOver) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height); drawGrid();
+            particles.forEach(p => { ctx.fillStyle = "#c8ff62"; ctx.fillRect(p.x, p.y, 3, 3); p.x += p.vx; p.y += p.vy; p.life--; });
+            particles = particles.filter(p => p.life > 0);
+            overlay("OOPS! YOU GOT CAUGHT", "PRESS RESTART TO TRY AGAIN");
+          } else {
+            overlay("PAUSED", "PRESS PLAY TO CONTINUE");
+          }
+          cancelAnimationFrame(animationId); return;
+        }
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height); drawGrid();
+        if (keys.left) player.x -= player.speed;
+        if (keys.right) player.x += player.speed;
+        player.x = Math.max(24, Math.min(canvas.width - 24, player.x));
+        if (frame % Math.max(24, 58 - Math.floor(score / 10)) === 0) spawnBug();
+        bugs.forEach(b => { b.y += b.speed; drawBug(b); });
+        bugs = bugs.filter(b => b.y < canvas.height + 30);
+        for (const b of bugs) {
+          const dx = b.x - player.x, dy = b.y - player.y;
+          if (Math.hypot(dx, dy) < b.size + 13) { endGame(); break; }
+        }
+        drawPlayer();
+        if (frame % 6 === 0) { score++; scoreEl.textContent = String(score).padStart(3, "0"); }
+      }
+
+      function setKey(key, value) {
+        if (key === "ArrowLeft" || key.toLowerCase() === "a") keys.left = value;
+        if (key === "ArrowRight" || key.toLowerCase() === "d") keys.right = value;
+      }
+      window.addEventListener("keydown", e => {
+        if (["ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
+        setKey(e.key, true);
+        if (e.key === " " && !running && !gameOver) togglePause();
+      });
+      window.addEventListener("keyup", e => setKey(e.key, false));
+      window.addEventListener("blur", () => { keys.left = false; keys.right = false; });
+      function bindHold(id, direction) {
+        const button = document.getElementById(id);
+        button.addEventListener("pointerdown", e => { e.preventDefault(); keys[direction] = true; button.setPointerCapture(e.pointerId); });
+        ["pointerup", "pointercancel", "lostpointercapture"].forEach(event => button.addEventListener(event, () => keys[direction] = false));
+      }
+      bindHold("leftButton", "left"); bindHold("rightButton", "right");
+      function togglePause() {
+        if (gameOver) return;
+        running = !running; pauseButton.textContent = running ? "Ⅱ" : "▶";
+        if (running) loop();
+      }
+      pauseButton.addEventListener("click", togglePause);
+      document.getElementById("restartButton").addEventListener("click", reset);
+      document.getElementById("playButton").addEventListener("click", () => {
+        document.getElementById("mini-game").scrollIntoView({ behavior: "smooth", block: "center" });
+        if (gameOver) reset(); else if (!running) togglePause();
+      });
+      loop();
+    })();
+  </script>
+</body>
+</html>
