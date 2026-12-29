@@ -142,6 +142,11 @@
     </script>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme-switch.css">
+    <script>
+        // apply the saved theme before the page paints, so there is no flash
+        try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    </script>
 </head>
 
 <body>
@@ -155,6 +160,7 @@
         <div class="glow glow-one"></div>
         <div class="glow glow-two"></div>
         <div class="noise"></div>
+       
     </div>
 
 
@@ -242,6 +248,13 @@
 
                     <a href="#about" class="secondary-button">
                         Explore
+                        <span>↓</span>
+
+                    </a>
+                    <a href="cv.pdf" class="secondary-button" download="cv.pdf"
+                        aria-label="Download Ankit Khanal CV">
+
+                        Download CV
                         <span>↓</span>
 
                     </a>
@@ -972,6 +985,7 @@
 
 
     <script src="script.js" defer></script>
+    <script src="theme-switch.js" defer></script>
 
 </body>
 
