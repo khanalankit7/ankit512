@@ -1,0 +1,37 @@
+/* ---------- Light theme: flips the dark design ---------- */
+html { background: #080808; }
+html[data-theme="light"] { filter: invert(1) hue-rotate(180deg); }
+
+/* flip these back so they keep their real colours */
+html[data-theme="light"] :is(img, video, iframe, .theme-switch) {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* ---------- The switcher ---------- */
+.theme-switch {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    width: 170px;
+    z-index: 9999;
+    overflow: visible;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.theme-switch .hit { cursor: pointer; outline: none; }
+.theme-switch .hit:focus-visible { stroke: #ffc933; stroke-width: 10; }
+
+@media (max-width: 600px) {
+    .theme-switch { width: 132px; }
+}
+
+/* the blob reveal is animated from JavaScript */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+@media print {
+    .theme-switch { display: none; }
+}
